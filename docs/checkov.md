@@ -187,7 +187,7 @@ framework:
 | Compliance reports (SOC2, HIPAA) | **Checkov** with custom rules |
 | Hardcoded secrets in IaC | **Checkov** (basic) or **Gitleaks** (specialized) |
 
-For deployment risk scoring on top of all of these, see [Deployment Guard](https://www.pantevosystems.com/deployment-guard).
+For deployment risk scoring on top of all of these, see [Deployment Guard](https://deployment-guard.com/en).
 
 ## Resources
 

@@ -69,7 +69,7 @@ Bitbucket doesn't support remote includes. Copy [`bitbucket-pipelines/full-stack
 
 ## Bonus: release gate and risk score
 
-Want fixed rules for which pull request can merge without review, including those from Copilot, Claude or Cursor? Try [Deployment Guard](https://www.pantevosystems.com/deployment-guard): a release gate with labels and required approvals, plus a deterministic 0–100 risk score that includes **the security findings from these templates** (Trivy CVEs, Semgrep findings, Checkov failures). **Free plan: 100 analyses/month, no credit card.**
+Want fixed rules for which pull request can merge without review, including those from Copilot, Claude or Cursor? Try [Deployment Guard](https://deployment-guard.com/en): a release gate with labels and required approvals, plus a deterministic 0–100 risk score that includes **the security findings from these templates** (Trivy CVEs, Semgrep findings, Checkov failures). **Free plan: 100 analyses/month, no credit card.**
 
 ```yaml
 jobs:
@@ -87,7 +87,7 @@ jobs:
       guard-api-key: ${{ secrets.GUARD_API_KEY }}
 ```
 
-Findings show up in your repo's Security tab **and** in the unified risk score. [Get a free API key →](https://www.pantevosystems.com/signup)
+Findings show up in your repo's Security tab **and** in the unified risk score. [Get a free API key →](https://deployment-guard.com/en/signup)
 
 **Defaults:** a missing `guard-api-key` fails the guard job (opt out with `allow-missing-key: true`), and if a scanner job fails or is cancelled the guard refuses to score with 0 findings. Only real outages — network error/timeout, HTTP 429, HTTP 5xx or an invalid body on HTTP 200 — warn, so an outage of the API never blocks your deployment (set `guard-fail-open: false` to fail closed). Every other HTTP status (redirects, 401/402/403/404/413/422, …) always fails; redirects are never followed. A scanner crash or a missing result file fails the scanner job instead of reporting 0 findings.
 
@@ -97,9 +97,9 @@ Findings show up in your repo's Security tab **and** in the unified risk score. 
 
 These templates run in production on:
 
-- **[Deployment Guard](https://www.pantevosystems.com/deployment-guard)** — release gate for pull requests and deterministic risk score
+- **[Deployment Guard](https://deployment-guard.com/en)** — release gate for pull requests and deterministic risk score
   Eats its own dogfood: every Deployment Guard release is scanned by these exact templates before deploy.
-- **[Pantevo Systems](https://www.pantevosystems.com)** — DevOps tools for teams of 5–50
+- **[Pantevo Systems](https://pantevosystems.com)** — independent software studio for fullstack & DevOps
 
 We use them ourselves before recommending them to you.
 
@@ -136,7 +136,7 @@ Most DevSecOps tools require:
 
 These templates skip all that. Open-source tools, copy-paste config, no signup.
 
-Built by [Pantevo Systems](https://www.pantevosystems.com) — focused on DevOps tooling for teams of 5–50.
+Built by [Pantevo Systems](https://pantevosystems.com), an independent software studio from Germany.
 
 ---
 
