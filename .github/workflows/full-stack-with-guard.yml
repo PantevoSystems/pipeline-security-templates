@@ -3,7 +3,7 @@ name: Full Security Stack + Deployment Guard
 # Reusable workflow — Trivy + Semgrep + Checkov + Deployment Guard
 # Provides: detailed findings (in Security tab) AND a single 0-100 risk score
 #
-# Get an API key: https://www.pantevosystems.com/signup
+# Get an API key: https://deployment-guard.com/en/signup
 #
 # Usage in your repo:
 #
@@ -106,7 +106,7 @@ on:
 
     secrets:
       guard-api-key:
-        description: 'Deployment Guard API key. Get one at https://www.pantevosystems.com/signup'
+        description: 'Deployment Guard API key. Get one at https://deployment-guard.com/en/signup'
         required: false
 
 jobs:
@@ -191,7 +191,7 @@ jobs:
           ALLOW_MISSING_KEY: ${{ inputs.allow-missing-key }}
         run: |
           if [ -z "$GUARD_API_KEY" ]; then
-            echo "Get a free API key: https://www.pantevosystems.com/signup"
+            echo "Get a free API key: https://deployment-guard.com/en/signup"
             if [ "$ALLOW_MISSING_KEY" = "true" ]; then
               echo "⚠️  guard-api-key secret not set — skipping Deployment Guard (allow-missing-key: true)."
               echo "key_set=false" >> "$GITHUB_OUTPUT"
@@ -295,5 +295,5 @@ jobs:
             echo "|---|---|---|---|"
             echo "| $(cell "$GUARD_SCORE") | $(cell "$GUARD_VERDICT") | $(cell "$GUARD_STATUS") | $(cell "$GUARD_RESULT") |"
             echo ""
-            echo "Risk dashboard: https://www.pantevosystems.com/dashboard"
+            echo "Risk dashboard: https://deployment-guard.com/en/dashboard"
           } >> "$GITHUB_STEP_SUMMARY"

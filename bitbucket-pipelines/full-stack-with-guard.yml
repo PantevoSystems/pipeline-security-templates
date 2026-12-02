@@ -1,6 +1,6 @@
 # Full Security Stack + Deployment Guard — Bitbucket Pipelines
 #
-# Get an API key: https://www.pantevosystems.com/signup
+# Get an API key: https://deployment-guard.com/en/signup
 # Set GUARD_API_KEY in: Repository Settings → Repository Variables (secured)
 #
 # Optional repository variables:
@@ -73,11 +73,11 @@ pipelines:
             if [ -z "${GUARD_API_KEY:-}" ]; then
               if [ "${GUARD_ALLOW_MISSING_KEY:-false}" = "true" ]; then
                 echo "⚠️  GUARD_API_KEY not set — skipping Deployment Guard (GUARD_ALLOW_MISSING_KEY=true)."
-                echo "Get a free API key: https://www.pantevosystems.com/signup"
+                echo "Get a free API key: https://deployment-guard.com/en/signup"
                 exit 0
               fi
               echo "❌ GUARD_API_KEY not set — failing. Set GUARD_ALLOW_MISSING_KEY=true to skip instead."
-              echo "Get a free API key: https://www.pantevosystems.com/signup"
+              echo "Get a free API key: https://deployment-guard.com/en/signup"
               exit 1
             fi
 
@@ -311,7 +311,7 @@ pipelines:
                 out("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
                 out("Explanation: " + explanation)
             out("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-            out("Dashboard: https://www.pantevosystems.com/dashboard")
+            out("Dashboard: https://deployment-guard.com/en/dashboard")
 
             with open(os.environ["DG_RESULT"], "w") as f:
                 f.write("%s\n%d\n%s\n" % (status, score, verdict))

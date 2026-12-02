@@ -1,6 +1,6 @@
 # Deployment Guard Integration
 
-[Deployment Guard](https://www.pantevosystems.com/deployment-guard) by Pantevo Systems is a release gate for pull requests from people and AI agents, plus a deterministic risk score (0–100) on top of your existing security pipeline. This page covers the score integration: it analyzes diff complexity, Kubernetes changes, dependency risk, incident history and the findings from these templates. For the release gate (labels, required approvals, rules file) see the [action README](https://github.com/PantevoSystems/deployment-guard-action#release-gate-for-ai-generated-changes).
+[Deployment Guard](https://deployment-guard.com/en) by Pantevo Systems is a release gate for pull requests from people and AI agents, plus a deterministic risk score (0–100) on top of your existing security pipeline. This page covers the score integration: it analyzes diff complexity, Kubernetes changes, dependency risk, incident history and the findings from these templates. For the release gate (labels, required approvals, rules file) see the [action README](https://github.com/PantevoSystems/deployment-guard-action#release-gate-for-ai-generated-changes).
 
 ## Quick start
 
@@ -20,7 +20,7 @@ jobs:
 
 ## Get an API key
 
-1. Sign up at [pantevosystems.com/signup](https://www.pantevosystems.com/signup) — free tier, no credit card required.
+1. Sign up at [deployment-guard.com/signup](https://deployment-guard.com/en/signup) — free tier, no credit card required.
 2. Copy your API key from the dashboard.
 3. Add it as a GitHub repository secret named `GUARD_API_KEY`:
    - Repository Settings → Secrets and variables → Actions → New repository secret
@@ -118,8 +118,8 @@ jobs:
 
 ## Resources
 
-- [Deployment Guard product page](https://www.pantevosystems.com/deployment-guard)
-- [Dashboard](https://www.pantevosystems.com/dashboard)
+- [Deployment Guard product page](https://deployment-guard.com/en)
+- [Dashboard](https://deployment-guard.com/en/dashboard)
 - [GitHub Action: PantevoSystems/deployment-guard-action](https://github.com/marketplace/actions/deployment-guard)
 - [Status page](https://status.pantevosystems.com)
 - [Contact: info@pantevosystems.com](mailto:info@pantevosystems.com)
